@@ -172,3 +172,52 @@ tb_zyf_1 <- sqlQuery(channel,'SELECT * FROM dw_sdj_charge_record_2nd')
 
 
 
+##############常用的R的命令，一般一个文件的开头
+
+rm(list=ls())
+####工作目录
+if("myhome" %in% ls()){
+  setwd(myhome)
+}else{
+  setwd("D:\\Rwork\\Rscript")
+  myhome <- "D:\\Rwork\\Rscript"
+}
+
+
+#####需要安装的包
+opar <- par(no.readonly=T)
+library(RODBC)
+
+####读取数据
+channel <- odbcConnect("DMBI3", uid = "dmbi", pwd = "a8dmbi")
+mydataframe <- sqlQuery(channel, "SELECT t1.* FROM ST_SDJ_HALL_CLICK_01_all t1
+WHERE t1.stat_period BETWEEN to_char(SYSDATE-15,'YYYYMMDD') AND to_char(SYSDATE-1,'YYYYMMDD')
+AND ROWID IN (
+SELECT MAX(ROWID) FROM ST_SDJ_HALL_CLICK_01_all t2
+WHERE t1.stat_period=t2.stat_period
+AND t1.hall_src=t2.hall_src
+)
+ORDER BY t1.stat_period ")
+odbcClose(channel)
+
+
+#####如果有时间的话，更改一下格式
+names(mydataframe) <- tolower(names(mydataframe))
+mydataframe$stat_period <- as.Date(as.character(mydataframe$stat_period),"%Y%m%d")
+mydataframe$stat_period <- as.factor(mydataframe$stat_period)
+
+
+#####更改以及创建相应的路径
+#getwd()
+result_wd <- "D:\\Rwork\\Rresult"
+setwd(result_wd)
+###创建第一层文件夹,进入
+filename1 <- paste("meelive_",Sys.Date(),sep="")
+dir.create(filename1)
+setwd(paste(getwd(),filename1,sep="\\"))
+###entry_moniter
+filename2 <- "entry_moniter"
+dir.create(filename2)
+setwd(paste(getwd(),filename2,sep="\\"))
+
+
