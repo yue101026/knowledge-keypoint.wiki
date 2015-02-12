@@ -173,15 +173,11 @@ tb_zyf_1 <- sqlQuery(channel,'SELECT * FROM dw_sdj_charge_record_2nd')
 
 
 ##############常用的R的命令，一般一个文件的开头
-
 rm(list=ls())
-####工作目录
-if("myhome" %in% ls()){
-  setwd(myhome)
-}else{
-  setwd("D:\\Rwork\\Rscript")
-  myhome <- "D:\\Rwork\\Rscript"
-}
+wd="D:\\Rwork\\Rscript"
+setwd(wd)
+source("tools.R")
+set_home()
 
 
 #####需要安装的包
@@ -189,16 +185,12 @@ opar <- par(no.readonly=T)
 library(RODBC)
 
 ####读取数据
-channel <- odbcConnect("DMBI3", uid = "dmbi", pwd = "a8dmbi")
-mydataframe <- sqlQuery(channel, "SELECT t1.* FROM ST_SDJ_HALL_CLICK_01_all t1
-WHERE t1.stat_period BETWEEN to_char(SYSDATE-15,'YYYYMMDD') AND to_char(SYSDATE-1,'YYYYMMDD')
-AND ROWID IN (
-SELECT MAX(ROWID) FROM ST_SDJ_HALL_CLICK_01_all t2
-WHERE t1.stat_period=t2.stat_period
-AND t1.hall_src=t2.hall_src
-)
-ORDER BY t1.stat_period ")
-odbcClose(channel)
+mydataframe <- con_oracle_read("SELECT t.stat_period,t2.manner,SUM(t.total_money) AS total_money FROM dw_sdj_charge_record_2nd t,dim_mamner_id t2
+WHERE t.agree=1
+AND t.stat_period BETWEEN to_char(Sysdate-15,'YYYYMMDD') AND to_char(Sysdate,'YYYYMMDD')
+AND t.manner_id=t2.num(+)
+GROUP BY t.stat_period,t2.manner
+ORDER BY t.stat_period,t2.manner")
 
 
 #####如果有时间的话，更改一下格式
@@ -220,4 +212,82 @@ filename2 <- "entry_moniter"
 dir.create(filename2)
 setwd(paste(getwd(),filename2,sep="\\"))
 
+这都写成函数了。
+
+setwd(myhome)
+source("tools.R")
+set_in_wd(wd=set_data(),s_wd="meelive",t_wd="entry_monitor")
+
+
+myhome="/a8root/bi/R/sdj/Rscript"
+###switch的用法
+###时间转化
+
+
+rm(list=ls())
+time_trans <- function(stime,type){
+if(nchar(stime)==8){
+  return(
+ a= switch(type,
+  stime_yyyy_mm_dd = as.Date(stime,"%Y%m%d"),  ##2015-12-01
+  stime_mm_dd = substr(stime_yyyy_mm_dd,6,10),  ##12-01
+  stime_mmdd = substr(stime,5,8),               ##1201
+  stime_m_d = format(stime_yyyy_mm_dd,"%m/%d") ##12/01
+  ))
+}else{
+  if(grep("-",stime)==1 & nchar(stime)==10){
+   time<-unlist(strsplit(stime,"-"))
+   yyyy <- time[1]
+   mm <- time[2]
+   dd <- time[3]
+   return(
+     switch(type,
+   stime_yyyymmdd = paste(yyyy,mm,dd,sep=""),   ##20151201
+   stime_yyyy_mm_dd = paste(yyyy,mm,dd,sep="-"),##2015-12-01
+   stime_mmdd = paste(mm,dd,sep=""),            ##1201
+   stime_yyyymmdd = paste(mm,dd,sep="/")   ##12/01
+     ))
+  }else{
+    return(0)
+  }
+}
+}
+##这是我写的一个例子，值得注意的是，switch(EXPr=,...)括号内一定要是等号，不能是<-。查了很长时间的错误。
+
+###双坐标绘图函数
+###画双坐标图
+two.axis <- function(y1,y2,x=stat_period,xlab="",main="",label_y1,label_y2,axis.same=F,legend_loc="topleft")
+{
+  library(TeachingDemos)
+  par(mar=c(6,3,6,3),mfrow=c(1,1),ann=F,cex=1)
+  yy <- c(min(y1,na.rm=T),max(y1,na.rm=T),min(y2,na.rm=T),max(y2,na.rm=T))  
+  bar <- plot(y1,type="b",pch=25,lty=2,
+              col="blue",bg="green",ylab="",
+              main="",sub="",xaxt="n",yaxt="n")
+  yy1<- round(signif(seq(from=yy[1],to=yy[2],length.out=30),digits=2),1)
+  axis(2,at=yy1,labels=yy1,col="blue",col.ticks="blue",col.axis="blue")
+  if(!axis.same){
+    updateusr(1:2,range(y1),1:2,range(y2))
+  }
+  lines(y2,type="b",pch=1,col="red")
+  if(!axis.same){
+    yy2 <- round(signif(seq(from=yy[3],to=yy[4],length.out=30),digits=2),1)
+    axis(4,at=yy2,labels=yy2,col="red",col.ticks="red",col.axis="red")
+  }
+  axis(1,at=c(1:length(y2)),labels=substr(x,5,10),las=2)
+  title(main=main,xlab=xlab)
+  legend(legend_loc,pch=c(25,1),col=c("blue","red"),c(label_y1,label_y2),cex=0.8)
+}
+
+
+###画图问题，在linux中无法使用png设备。
+可以用这个看一下支持的设备：capabilities()
+
+首先在系统中安装库 sudo yum -y install cairo* libxt*
+oracle的密码是duomibi
+
+
+
+vpn地址：vpn.duomi.com
+账号和密码xuhua.yang
 
