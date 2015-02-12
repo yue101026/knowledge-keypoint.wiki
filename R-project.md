@@ -281,13 +281,22 @@ two.axis <- function(y1,y2,x=stat_period,xlab="",main="",label_y1,label_y2,axis.
 
 
 ###画图问题，在linux中无法使用png设备。
-可以用这个看一下支持的设备：capabilities()
-
+可以参考http://cos.name/cn/topic/110584/
+第一步，可以用这个看一下支持的设备：capabilities()
 首先在系统中安装库 sudo yum -y install cairo* libxt*
 oracle的密码是duomibi
+第二步，重新进入R,
+> library(Cairo)
+> Cairo.capabilities()
+用法：
+library(Cairo)
+CairoPNG(file="out.png",width=800,height=480)
+plot(5,4)
+
+
+
 
 
 
 vpn地址：vpn.duomi.com
 账号和密码xuhua.yang
-
