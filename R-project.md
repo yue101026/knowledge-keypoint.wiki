@@ -1,6 +1,7 @@
 ##记录R的常用的程序等等。
 
-##常用的文件，文件夹操作
+第一篇
+##R常用的文件，文件夹操作
 rm(list=ls())
 path = "D:\\Rwork"
 setwd(path)
@@ -21,7 +22,7 @@ unlink("tmp", recursive=TRUE) #删除文件夹tmp，如果其中有文件一并�
 file.remove("A", "B", "C")  #移除三个文件
 
 
-
+第二篇
 ####################################如何在linux上面配置R，以及如何安装使用ROracle
 第一部分：安装R软件
 1. 下载R-3.1.2.tar.gz
@@ -84,7 +85,6 @@ x              99.50      56.29   1.768    0.328
 Residual standard error: 79.61 on 1 degrees of freedom
 Multiple R-squared:  0.7575,    Adjusted R-squared:  0.5151 
 F-statistic: 3.124 on 1 and 1 DF,  p-value: 0.3278
-
 
 
 第二部分：安装ROracle
@@ -172,19 +172,28 @@ tb_zyf_1 <- sqlQuery(channel,'SELECT * FROM dw_sdj_charge_record_2nd')
 
 
 
+第三篇
+########################################比较好的R脚本的格式规则。
 ##############常用的R的命令，一般一个文件的开头
 rm(list=ls())
-wd="D:\\Rwork\\Rscript"
-setwd(wd)
+##更改home地址
+##you could change the home dir
+##if linux,myhome="/a8root/bi/R/sdj/Rscript"
+myhome="D:\\Rwork\\Rscript"
+setwd(myhome)
 source("tools.R")
 set_home()
 
-
 #####需要安装的包
+#####library the related packages
 opar <- par(no.readonly=T)
 library(RODBC)
 
 ####读取数据
+####read the data
+
+##通过RODBC读取oracle数据
+##extract data from Oracle by RODBC
 mydataframe <- con_oracle_read("SELECT t.stat_period,t2.manner,SUM(t.total_money) AS total_money FROM dw_sdj_charge_record_2nd t,dim_mamner_id t2
 WHERE t.agree=1
 AND t.stat_period BETWEEN to_char(Sysdate-15,'YYYYMMDD') AND to_char(Sysdate,'YYYYMMDD')
@@ -193,38 +202,25 @@ GROUP BY t.stat_period,t2.manner
 ORDER BY t.stat_period,t2.manner")
 
 
-#####如果有时间的话，更改一下格式
+#####not necessary.change the format and clean the data
+####更改数据格式，对数据进行清理。
 names(mydataframe) <- tolower(names(mydataframe))
 mydataframe$stat_period <- as.Date(as.character(mydataframe$stat_period),"%Y%m%d")
 mydataframe$stat_period <- as.factor(mydataframe$stat_period)
 
 
 #####更改以及创建相应的路径
-#getwd()
-result_wd <- "D:\\Rwork\\Rresult"
-setwd(result_wd)
-###创建第一层文件夹,进入
-filename1 <- paste("meelive_",Sys.Date(),sep="")
-dir.create(filename1)
-setwd(paste(getwd(),filename1,sep="\\"))
-###entry_moniter
-filename2 <- "entry_moniter"
-dir.create(filename2)
-setwd(paste(getwd(),filename2,sep="\\"))
-
-这都写成函数了。
-
-setwd(myhome)
-source("tools.R")
+#####create the dir and alter the dir 
+#setwd(myhome)
+#source("tools.R")
 set_in_wd(wd=set_data(),s_wd="meelive",t_wd="entry_monitor")
 
 
-myhome="/a8root/bi/R/sdj/Rscript"
-###switch的用法
-###时间转化
+##################################################################################
 
-
-rm(list=ls())
+第四篇
+###常用的时间，日期格式转换
+##stime <- "20151201"
 time_trans <- function(stime,type){
 if(nchar(stime)==8){
   return(
@@ -252,7 +248,18 @@ if(nchar(stime)==8){
   }
 }
 }
+
+
+###time_trans（"20151201"，"stime_yyyy_mm_dd"）
+##################################################################################
+
+第五篇
+###switch函数的用法。参考上面。
 ##这是我写的一个例子，值得注意的是，switch(EXPr=,...)括号内一定要是等号，不能是<-。查了很长时间的错误。
+
+##################################################################################
+
+第六篇
 
 ###双坐标绘图函数
 ###画双坐标图
@@ -279,8 +286,11 @@ two.axis <- function(y1,y2,x=stat_period,xlab="",main="",label_y1,label_y2,axis.
   legend(legend_loc,pch=c(25,1),col=c("blue","red"),c(label_y1,label_y2),cex=0.8)
 }
 
+##################################################################################
 
-###画图问题，在linux中无法使用png设备。
+第七篇
+
+###画图问题，解决在linux中无法使用png设备的问题。
 可以参考http://cos.name/cn/topic/110584/
 第一步，可以用这个看一下支持的设备：capabilities()
 首先在系统中安装库 sudo yum -y install cairo* libxt*
@@ -292,11 +302,10 @@ oracle的密码是duomibi
 library(Cairo)
 CairoPNG(file="out.png",width=800,height=480)
 plot(5,4)
-
-
-
-
-
-
+dev.off()
 vpn地址：vpn.duomi.com
 账号和密码xuhua.yang
+
+##################################################################################
+
+第八篇
