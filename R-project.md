@@ -303,9 +303,9 @@ library(Cairo)
 CairoPNG(file="out.png",width=800,height=480)
 plot(5,4)
 dev.off()
-vpn地址：vpn.duomi.com
-账号和密码xuhua.yang
 
 ##################################################################################
 
 第八篇
+
+
