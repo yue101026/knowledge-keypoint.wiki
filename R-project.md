@@ -20,6 +20,10 @@ list.files("tmp")  #查看文件夹tmp中的文件名
 unlink("tmp", recursive=F) #如果文件夹tmp为空，删除文件夹tmp
 unlink("tmp", recursive=TRUE) #删除文件夹tmp，如果其中有文件一并删除
 file.remove("A", "B", "C")  #移除三个文件
+if(!filename3 %in% list.dirs(full.names=F)){
+  dir.create(filename3)
+}
+####如果一个目录已经生成，那么不创建该文件夹，没有的话创建该文件夹。
 
 
 第二篇
@@ -308,5 +312,22 @@ dev.off()
 ##################################################################################
 
 第八篇
+############################如何处理读入数据的缺失值，
+在用RODBC包的时候，可以参考sqlFetch的帮助文档，它有两个参数
+nullstring:
+character string to be used when reading SQL_NULL_DATA character items from the database: default NA_character_.
+
+na.strings:
+character string(s) to be mapped to NA when reading character data: default "NA".
+但我试过，感觉没有用，在写入excel文件的时候也有两个参数可以设置
+mapply(sqlSave, dat=list(data_play,data_download,total_stat), tablename=c("试听量","下载量","占比"),
+       MoreArgs=list(channel=channel, rownames=FALSE,nastring=" "))
+这里的nastring应该也是可以的。
+
+最后我采取了比较笨的方法，首先对于数据中的因子进行转化，这个可以在读取的时候设置
+data_play[,c(1:8)] <- sapply(data_play[,c(1:8)],as.character)
+data_play$upc[is.na(data_play$upc)]=""
+然后，对于其中的na进行处理。
+效果很好，这样写到excel文件中的时候不会出现乱七八糟的字符。
 
 
