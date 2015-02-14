@@ -1,14 +1,14 @@
-*python 运行的原理：代码在python解释器中运行。.py结尾 先将源代码编译成字节码的形式，可移植，效率高。发送到python虚拟机执行。通常没有build,make,速度介于解释和编译语言之间。
+* python 运行的原理：代码在python解释器中运行。.py结尾 先将源代码编译成字节码的形式，可移植，效率高。发送到python虚拟机执行。通常没有build,make,速度介于解释和编译语言之间。
 
-*运行程序
+* 运行程序
 python script0.py
 
 *常见的一些的代码
 title="hjbkdjg"
 m=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-*set集合
+* set集合
 set(sum(row) for row in m)
-*list列表，只有列表解析，没有集合解析
+* list列表，只有列表解析，没有集合解析
 [sum(row) for row in m]
 
 import math
