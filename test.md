@@ -1,5 +1,7 @@
+# Data Science Specialization 1
+
 ## Data Science Specialization 2
-### Data Science Specialization 2
+### Data Science Specialization 3
 
 li Uses R 2
 li Nine courses 2
