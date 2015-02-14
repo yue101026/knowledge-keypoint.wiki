@@ -1,7 +1,7 @@
-##记录R的常用的程序等等。
+记录R的常用的程序等等。
 
-第一篇
-##R常用的文件，文件夹操作
+
+##第一篇：R常用的文件，文件夹操作
 rm(list=ls())
 path = "D:\\Rwork"
 setwd(path)
@@ -23,7 +23,7 @@ file.remove("A", "B", "C")  #移除三个文件
 if(!filename3 %in% list.dirs(full.names=F)){
   dir.create(filename3)
 }
-####如果一个目录已经生成，那么不创建该文件夹，没有的话创建该文件夹。
+##如果一个目录已经生成，那么不创建该文件夹，没有的话创建该文件夹。
 
 
 第二篇
@@ -329,5 +329,20 @@ data_play[,c(1:8)] <- sapply(data_play[,c(1:8)],as.character)
 data_play$upc[is.na(data_play$upc)]=""
 然后，对于其中的na进行处理。
 效果很好，这样写到excel文件中的时候不会出现乱七八糟的字符。
+
+##################################################################
+第九篇
+关于R包的一些常用命令
+
+avalible.packages()  #查看可以用的包
+install.packages(c("ggplot2","devtools"))
+library(ggplot2)
+###如果是bioconductor
+source("http://bioconductor.org/biocLite.R")
+biocLite()
+biocLite(c("GenomicFeatures", "AnnotationDbi"))
+
+search()可以看到一个被library进来的包都由那些包依赖。
+
 
 
