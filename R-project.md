@@ -295,7 +295,7 @@ two.axis <- function(y1,y2,x=stat_period,xlab="",main="",label_y1,label_y2,axis.
 可以参考http://cos.name/cn/topic/110584/
 第一步，可以用这个看一下支持的设备：capabilities()
 首先在系统中安装库 sudo yum -y install cairo* libxt*
-oracle的密码是duomibi
+oracle的密码是******
 第二步，重新进入R,
 > library(Cairo)
 > Cairo.capabilities()
