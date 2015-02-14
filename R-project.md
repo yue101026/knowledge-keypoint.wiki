@@ -291,6 +291,7 @@ two.axis <- function(y1,y2,x=stat_period,xlab="",main="",label_y1,label_y2,axis.
 第七篇
 
 ###画图问题，解决在linux中无法使用png设备的问题。
+##注意linux下应该把文件的编码转化成utf-8编码的
 可以参考http://cos.name/cn/topic/110584/
 第一步，可以用这个看一下支持的设备：capabilities()
 首先在系统中安装库 sudo yum -y install cairo* libxt*
