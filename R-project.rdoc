@@ -341,8 +341,7 @@ library(ggplot2)
 source("http://bioconductor.org/biocLite.R")
 biocLite()
 biocLite(c("GenomicFeatures", "AnnotationDbi"))
-
 search()可以看到一个被library进来的包都由那些包依赖。
 
-
+####################################################################
 
