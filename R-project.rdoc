@@ -345,3 +345,24 @@ search()可以看到一个被library进来的包都由那些包依赖。
 
 ####################################################################
 
+第十篇 detach，attach，with的用法
+
+attach(mtcars)
+plot(wt, mpg)
+abline(lm(mpg ~ wt))
+title("Regression of MPG on Weight")
+detach(mtcars)
+或者用with
+with(mtcars,{
+  stat <- summary(mtcars)
+  stat
+})
+
+stat
+
+with(mtcars,{
+  stat <<- summary(mtcars)
+  stat
+})
+
+stat  ##这样stat变成全局变量
