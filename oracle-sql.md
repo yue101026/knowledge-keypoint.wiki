@@ -24,8 +24,24 @@ select months_between(to_date('2015-06-30','yyyy-mm-dd'),to_date('2015-04-01','y
 39.NEW_TIME(date,'this','that')
 给出在this时区=other时区的日期和时间
 select to_char(sysdate,'yyyy.mm.dd hh24:mi:ss') bj_time,to_char(new_time(sysdate,'PDT','GMT'),'yyyy.mm.dd hh24:mi:ss') los_angles from dual;
-
-
+40.NEXT_DAY(date,'day')
+给出日期date和星期x之后计算下一个星期的日期
+select next_day(SYSDATE,'MONDAY') next_day from dual;
+41.SYSDATE
+用来得到系统的当前日期
+SQL> select to_char(sysdate,'dd-mm-yyyy day') from dual;
+trunc(date,fmt)按照给出的要求将日期截断,如果fmt='mi'表示保留分,截断秒
+SQL> select to_char(trunc(sysdate,'hh'),'yyyy.mm.dd hh24:mi:ss') hh,to_char(trunc(sysdate,'mi'),'yyyy.mm.dd hh24:mi:ss') hhmm from dual;
+42.CHARTOROWID
+将字符数据类型转换为ROWID类型
+SQL> select rowid,rowidtochar(rowid),ename from scott.emp;
+47.TO_CHAR(date,'format')
+SQL> select to_char(sysdate,'yyyy/mm/dd hh24:mi:ss') from dual;
+48.TO_DATE(string,'format')
+将字符串转化为ORACLE中的一个日期
+49.TO_MULTI_BYTE
+将字符串中的单字节字符转化为多字节字符
+SQL>  select to_multi_byte('高') from dual;
 ########################################
 第二篇：如何写一个函数
    --获取‘某字符串’中两个‘子字符串’之间的‘字符串‘
@@ -152,9 +168,31 @@ ROUND(55.5) ROUND(-55.4) TRUNC(55.5) TRUNC(-55.5)
 29.SIGN
 取数字n的符号,大于0返回1,小于0返回-1,等于0返回0
 SQL> select sign(123),sign(-100),sign(0) from dual;
+50.TO_NUMBER
+将给出的字符转换为数字
+SQL> select to_number('1999') year from dual;
+53.DUMP(s,fmt,start,length)
+DUMP函数以fmt指定的内部数字格式返回一个VARCHAR2类型的值
+SQL> col global_name for a30
+SQL> col dump_string for a50
+SQL> set lin 200
+SQL> select global_name,dump(global_name,1017,8,5) dump_string from global_name;
 
+GLOBAL_NAME                    DUMP_STRING
+------------------------------ --------------------------------------------------
+ORACLE.WORLD                   Typ=1 Len=12 CharacterSet=ZHS16GBK: W,O,R,L,D
 
-
+54.EMPTY_BLOB()和EMPTY_CLOB()
+这两个函数都是用来对大数据类型字段进行初始化操作的函数
+55.GREATEST
+返回一组表达式中的最大值,即比较字符的编码大小.
+SQL> select greatest('AA','AB','AC') from dual;
+56.LEAST
+返回一组表达式中的最小值 
+SQL> select least('啊','安','天') from dual;
+注意：translate和replace的区别
+SELECT TRANSLATE(song_list,','||song_list,',') FROM ods_music_song_combine
+http://www.cnblogs.com/liehuzuo/archive/2011/09/21/2184273.html
 
 
 ########################################
@@ -218,3 +256,19 @@ CREATE OR REPLACE Procedure SP_01_TRANS_DW_HH_PAR_TABLES(v_table_name VARCHAR2, 
        CLOSE c_table_name;
 
 END;
+
+#######################################
+第五篇:系统环境方面
+UID
+返回标识当前用户的唯一整数
+SQL> show user
+SQL> select username,user_id from dba_users where user_id=uid;
+
+USER
+返回当前用户的名字
+SQL> select user from  dual;
+
+SQL> select userenv('lang') from dual;
+
+
+
