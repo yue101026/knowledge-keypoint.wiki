@@ -193,7 +193,9 @@ SQL> select least('啊','安','天') from dual;
 注意：translate和replace的区别
 SELECT TRANSLATE(song_list,','||song_list,',') FROM ods_music_song_combine
 http://www.cnblogs.com/liehuzuo/archive/2011/09/21/2184273.html
-
+57.regexp_substr
+http://www.2cto.com/database/201209/154045.html，正则表达式
+使用一条语句实现将'17,20,23'拆分成'17'，'20'，'23'的集合
 
 ########################################
 第四篇：如何写一个过程
@@ -267,8 +269,6 @@ SQL> select username,user_id from dba_users where user_id=uid;
 USER
 返回当前用户的名字
 SQL> select user from  dual;
-
 SQL> select userenv('lang') from dual;
-
 
 
