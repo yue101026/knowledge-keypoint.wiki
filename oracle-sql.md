@@ -272,3 +272,14 @@ SQL> select user from  dual;
 SQL> select userenv('lang') from dual;
 
 
+########################################
+第六篇：如何创建包，过程，函数
+--如何创建包
+
+ create PACKAGE pkg_auto_clean is
+ end;
+ create or replace package body pkg_auto_clean
+ is 
+ end;
+
+--如果写过程
