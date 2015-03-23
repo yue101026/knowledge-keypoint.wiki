@@ -283,3 +283,8 @@ SQL> select userenv('lang') from dual;
  end;
 
 --如果写过程
+
+
+########################################
+第七篇 ：sqlplus的登陆方式
+sqlplus sys/duomi0809oracle as sysdba
