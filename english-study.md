@@ -14,3 +14,11 @@ be the real losers
 ##2015/3/11
 with a fresh post. 第一次发帖
 a fresh mind and relaxed body
+
+##2015/3/26
+in the next stage，在下一个阶段
+it seems remarkable to think that 非常明显的
+young children have untapped potential to do sth
+is it good for sb to do something?
+
+the experiment is based on the well-established observation that..
