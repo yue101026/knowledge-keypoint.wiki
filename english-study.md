@@ -22,3 +22,11 @@ young children have untapped potential to do sth
 is it good for sb to do something?
 
 the experiment is based on the well-established observation that..
+
+
+##2015/3/27
+this topic should be of special interest, since i know many of you are already at the forefront of 
+the workplace technology.
+
+thank you all for coming out to my party.
+
