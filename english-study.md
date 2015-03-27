@@ -30,3 +30,49 @@ the workplace technology.
 
 thank you all for coming out to my party.
 
+there's something that's been on my mind.
+catch the flavor of the month and be trendy
+
+thing is, 
+
+but is it really what the gallery is looking for
+
+have to struggle with
+
+stay true to your own artistic vision
+
+that never works
+
+go into a cave  mindlessly follow them
+
+that can be a different story.
+
+surrender to that pressure
+
+entitle you to those
+
+fall into separate category
+
+enroll in a class
+
+pay extra
+
+assess your level and steer to the right class
+
+i can make that for you right now
+
+jot it all down for you。记录下来
+
+hiring process
+
+a sample lecture on one of their academic interests
+
+hah,make sense
+
+look good for my grad school application    
+
+it's going to be a tough decision.
+
+on my way out. 在我出去的路上。
+
+
