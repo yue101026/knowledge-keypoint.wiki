@@ -75,4 +75,4 @@ it's going to be a tough decision.
 
 on my way out. 在我出去的路上。
 
-
+i can not wait to get started.
