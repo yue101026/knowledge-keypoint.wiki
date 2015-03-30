@@ -283,8 +283,14 @@ SQL> select userenv('lang') from dual;
  end;
 
 --如果写过程
+create or replace procedure GetSumAndSub is
+end GetSumAndSub；
+
 
 
 ########################################
 第七篇 ：sqlplus的登陆方式
 sqlplus sys/duomi0809oracle as sysdba
+
+--赋予某个用户部分dba的权限
+grant select on DBA_DATA_FILES to dmbi;
