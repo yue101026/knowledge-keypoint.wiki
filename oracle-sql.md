@@ -286,11 +286,24 @@ SQL> select userenv('lang') from dual;
 create or replace procedure GetSumAndSub is
 end GetSumAndSub；
 
-
+--过程内变量的赋值
+  v_yyyymmdd2 := substr(v_yyyymmdd,1,4)||'-'||substr(v_yyyymmdd,5,2)||'-'||substr(v_yyyymmdd,7,2);
 
 ########################################
 第七篇 ：sqlplus的登陆方式
 sqlplus sys/duomi0809oracle as sysdba
 
+
 --赋予某个用户部分dba的权限
 grant select on DBA_DATA_FILES to dmbi;
+grant select on DBA_FREE_SPACE to dmbi;
+
+
+--如何进行关联更新
+UPDATE st_dm_vip_pay_src_dd t1
+SET t1.from_src=(SELECT t2.from_src_name FROM dim_vip_pay_src t2
+WHERE t1.from_src=t2.from_src)
+WHERE EXISTS (SELECT 1 
+FROM dim_vip_pay_src t2
+WHERE t1.from_src=t2.from_src)
+
