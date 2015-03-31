@@ -306,4 +306,5 @@ WHERE t1.from_src=t2.from_src)
 WHERE EXISTS (SELECT 1 
 FROM dim_vip_pay_src t2
 WHERE t1.from_src=t2.from_src)
-
+参考这个网址：
+http://it.oyksoft.com/post/641/
