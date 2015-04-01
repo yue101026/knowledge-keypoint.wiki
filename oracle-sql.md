@@ -72,6 +72,9 @@ SQL>  select to_multi_byte('高') from dual;
            return '';
        end if;
        
+       --把字符串找出以点号分割开的第n个部分
+       SELECT substr('aaaa.bb.cc',1,INSTR('aaaa.bb.cc','.',1,1)-1) FROM dual;
+       
        --根据结束字符计算要截取的长度
        if instr(v_str_temp,v_endStr)=0 then 
            v_num_temp:=500;
