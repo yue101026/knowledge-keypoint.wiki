@@ -314,4 +314,4 @@ http://it.oyksoft.com/post/641/
 
 --如何删除分区
 EXECUTE IMMEDIATE 'alter table ST_DM_PLAY_SONG_DD truncate partition P'||v_yyyymmdd;
-
+EXECUTE IMMEDIATE 'alter table ST_DM_PLAY_SONG_DD move partition P'||v_yyyymmdd||' compress';
