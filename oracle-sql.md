@@ -311,3 +311,7 @@ FROM dim_vip_pay_src t2
 WHERE t1.from_src=t2.from_src)
 参考这个网址：
 http://it.oyksoft.com/post/641/
+
+--如何删除分区
+EXECUTE IMMEDIATE 'alter table ST_DM_PLAY_SONG_DD truncate partition P'||v_yyyymmdd;
+
