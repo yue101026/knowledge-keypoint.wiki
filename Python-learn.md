@@ -148,6 +148,16 @@ fraction(2,3)
 if isinstance(x,set):
     print('yes')
 
+x=set('spam')
+y={'h','a','m'}
+z=x.intersection(y)
+print z
+z.add('spam')
+print z
+z.remove('spam')
+print z
+
+集合只能包含不可变的对象类型，可散列的。
 
 ##用户定义的类
 
@@ -165,3 +175,14 @@ class work:
 bob=work('bob smith',50000)
 print bob.lastname()
 print bob.giveraise(0.5)
+
+x = [1,2,3]
+y=[1,2,'bfg']
+x and y   [1, 2, 'bfg']
+x[1] in y
+not x
+x is y
+x is not y
+x or y [1,2,3]
+x[0:1:2]  [1]分片
+repr(x)
