@@ -126,3 +126,42 @@ for i in range(len(data)):
 	d.append(data[i].replace(' ','').replace(',','|'))
 	print(d[i])
 
+f=open('data.txt','w')
+f.write('hello\n')
+f.close()
+
+##查看当前路径
+import os
+print os.getcwd()
+
+##集合，不是映射，也不是序列，唯一的不可变的对象的无需集合。
+x=set('spam')
+y={'h','a','m'}
+
+x&y
+x | y
+x-y
+{x**2 for x in [1,2,3,4]}
+
+fraction(2,3)
+
+if isinstance(x,set):
+    print('yes')
+
+
+##用户定义的类
+
+class work:
+	def __init__(self,name,pay):
+		self.name=name
+		self.pay=pay
+	def lastname(self):
+		return self.name.split()[-1]
+	def giveraise(self,percent):
+		self.pay*=(1+percent)
+		return self.pay
+
+
+bob=work('bob smith',50000)
+print bob.lastname()
+print bob.giveraise(0.5)
