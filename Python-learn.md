@@ -118,4 +118,11 @@ else:
 	print('false')
 print x
 
+##文件
+f=open('region2.txt').read()
+data=f.split('\n')
+d=[]
+for i in range(len(data)):
+	d.append(data[i].replace(' ','').replace(',','|'))
+	print(d[i])
 
