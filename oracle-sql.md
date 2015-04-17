@@ -315,3 +315,12 @@ http://it.oyksoft.com/post/641/
 --如何删除分区
 EXECUTE IMMEDIATE 'alter table ST_DM_PLAY_SONG_DD truncate partition P'||v_yyyymmdd;
 EXECUTE IMMEDIATE 'alter table ST_DM_PLAY_SONG_DD move partition P'||v_yyyymmdd||' compress';
+
+Oracle Parallel使用
+ 
+oracle 并行(Parallel)使用
+ 
+--如何并行查询
+SELECT /*+ Parallel(t,8) */ * FROM emp t;  
+SELECT /*+ Parallel(8) */ * FROM emp t;  
+SELECT /*+ Parallel */ * FROM emp t; 
