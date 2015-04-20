@@ -324,3 +324,4 @@ oracle 并行(Parallel)使用
 SELECT /*+ Parallel(t,8) */ * FROM emp t;  
 SELECT /*+ Parallel(8) */ * FROM emp t;  
 SELECT /*+ Parallel */ * FROM emp t; 
+
