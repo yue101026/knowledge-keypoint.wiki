@@ -1,4 +1,6 @@
-* python 运行的原理：代码在python解释器中运行。.py结尾 先将源代码编译成字节码的形式，可移植，效率高。发送到python虚拟机执行。通常没有build,make,速度介于解释和编译语言之间。
+python学习手册记录笔记
+###### 
+python 运行的原理：代码在python解释器中运行。.py结尾 先将源代码编译成字节码的形式，可移植，效率高。发送到python虚拟机执行。通常没有build,make,速度介于解释和编译语言之间。
 
 高效率的高层数据结构，简单而有效地实现面向对象编程。Python简洁的语法和对动态输入的支持，再加上解释性语言的本质
 
@@ -12,58 +14,87 @@ $ python -V
 Python假定每个 物理行 对应一个 逻辑行 。
 在逻辑行首的空白（空格和制表符）用来决定逻辑行的缩进层次，从而用来决定语句的分组
 
+####python的内置对象有哪些
+数字，字符串，列表，字典，元祖，文件，集合，布尔型，none，函数，模块，类
+
+注意:一旦创建一个对象，它就和操作集合绑定了。这就是强类型语言
+
+####什么是动态类型
+自动跟踪类型不需要声明代码
 
 
-转义
-'What\'s your name?'
-在一个字符串中，行末的单独一个反斜杠表示字符串在下一行继续，而不是开始一个新的行
-"This is the first sentence.\
-This is the second sentence."
-
-* 运行程序
+####运行程序
 python script0.py
 
-*常见的一些的代码
-title="hjbkdjg"
-m=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-* set集合
-set(sum(row) for row in m)
-* list列表，只有列表解析，没有集合解析
-[sum(row) for row in m]
-
+#####数字
 import math
-#print(math.pi)
-s='hello,world'
-print s.replace('hello','Hi')
+print math.pi
+print math.sqrt(5)
 
+import random
+print random.random()
+print random.choice([1,2,3,4])
+
+####序列的操作
+序列包括字符串，元组和列表
+
+####如何解决print自动换行的问题
+from __future__ import print_function
+s="hjbkdjg"
+print(len(s))
+print(s[0])
+for i in range(len(s)):
+	print(s[i],end='')
+print ('\n')
+
+索引：从0开始
+反向索引：print(s[0])；print(s[-1])
+分片：print(s[1:3]) 只能在3之前的
+print(s[1:])
+print(s[1:3])
+print(s[:])
+print(s[:-1])
+加号合并
+不可变性
+
+类型特定的方法：
+
+字符串的：
+print s.find('hjb')
+print s.replace('hjb','join')
+line='aaa,bb,bbbb,dhk'
+print line.split(',')
+print s.upper()
+print s.isalpha()
+print line.rstrip()
 import re
 match =re.match('Hello[ \t]*(.*)world','Hello,hgkhgworld')
 print match.group(1)
 print match.group(1).split(',')[1]
 
-##list
+格式化的高级操作
+print '%s love jolin' % ('i')
+
+列表的：
+m=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 L=[123,'geg',1.3]
 L[0]
 L=L+[3,4,5]
-
-
 L.append("gegge")
 L.pop(2)
 L.sort()
 L.reverse()
+列表解析
 diag=[m[i][i] for i in [0,1,2]]
-
-
+print [row[1] for row in m if row[1]%2==0]
 ##like apply in R
 print list(map(sum,m))
 print range(3)
 ##it could work in python 3
 ##print {x for x in 'happy'}
-
 print [x for x in 'happy']
-
-
-##字典
+####字典
+映射，通过键而不是相对位置来存储。
 d={'food':'Spam','quantity':4,'color':'pink'}
 print d['food']
 ##自加
