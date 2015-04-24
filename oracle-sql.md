@@ -325,3 +325,6 @@ SELECT /*+ Parallel(t,8) */ * FROM emp t;
 SELECT /*+ Parallel(8) */ * FROM emp t;  
 SELECT /*+ Parallel */ * FROM emp t; 
 
+
+00_dm_week1.sh
+
