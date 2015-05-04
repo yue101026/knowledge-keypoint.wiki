@@ -326,5 +326,6 @@ SELECT /*+ Parallel(8) */ * FROM emp t;
 SELECT /*+ Parallel */ * FROM emp t; 
 
 
-00_dm_week1.sh
+--如何在shell里面查找文件
+ find . -name "*.sh" | xargs grep "ST_DM_PAY_RING_TOUNICOM_WEEK"
 
