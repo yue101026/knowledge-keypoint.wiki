@@ -330,3 +330,8 @@ SELECT /*+ Parallel */ * FROM emp t;
 
 --如何在shell里面查找文件
  find . -name "*.sh" | xargs grep "ST_DM_PAY_RING_TOUNICOM_WEEK"
+
+--表的增量更新
+INSERT INTO ldt_temp3
+SELECT t1.name FROM ldt_temp4 t1,ldt_temp3 t2
+WHERE t1.name=t2.name(+) AND t2.name IS NULL
