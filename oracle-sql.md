@@ -105,6 +105,8 @@ elect concat('010-','88888888')||'转23'  高乾竞电话 from dual;
 4.INITCAP
 返回字符串并将字符串的第一个字母变为大写;
 select initcap('smith') upp from dual;
+
+select length(regexp_replace(regexp_replace('2.3.4.56.7','([1-9])',''),':','')) from dual;
 5.INSTR(C1,C2,I,J)
 在一个字符串中搜索指定的字符,返回发现指定的字符的位置;
 C1    被搜索的字符串
@@ -328,4 +330,3 @@ SELECT /*+ Parallel */ * FROM emp t;
 
 --如何在shell里面查找文件
  find . -name "*.sh" | xargs grep "ST_DM_PAY_RING_TOUNICOM_WEEK"
-
