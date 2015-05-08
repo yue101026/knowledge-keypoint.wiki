@@ -335,3 +335,6 @@ SELECT /*+ Parallel */ * FROM emp t;
 INSERT INTO ldt_temp3
 SELECT t1.name FROM ldt_temp4 t1,ldt_temp3 t2
 WHERE t1.name=t2.name(+) AND t2.name IS NULL
+
+
+---如何对于分区表进行压缩
