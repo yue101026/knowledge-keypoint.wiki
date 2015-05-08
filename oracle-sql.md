@@ -337,4 +337,26 @@ SELECT t1.name FROM ldt_temp4 t1,ldt_temp3 t2
 WHERE t1.name=t2.name(+) AND t2.name IS NULL
 
 
----如何对于分区表进行压缩
+--如何在过程里使用游标
+       OPEN c_day_id;
+        LOOP
+           FETCH c_day_id INTO v_day_id;
+           EXIT WHEN c_day_id%NOTFOUND;
+
+           if substr(v_day_id,7,2)<>'01' then
+              v_sql:=''||
+                     'insert into st_output_second_active_mm_tm2  '||
+                     ' select /*+ Parallel(18) */ distinct t.user_id from'||
+                     ' (select t.user_id from st_output_second_active_mm_tm1 t minus select t.user_id from st_output_second_active_mm_tm2 t) t, '||
+                     '  dw_dm_active_r_'||v_day_id||'@dmbi3 t1 where to_char(t.user_id)=t1.user_id';
+              EXECUTE IMMEDIATE v_sql;
+              v_row_count := SQL%ROWCOUNT;
+              commit;
+           end if;
+
+           --PKG_TOOLS.writeLog(v_program_name, v_yyyymm, 'mid'||v_day_id, v_row_count, 0);
+
+
+        END LOOP;
+        CLOSE c_day_id;
+
